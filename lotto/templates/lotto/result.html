@@ -1,0 +1,18 @@
+<h1>당첨 결과</h1>
+{% if message %}
+    <h2>{{ message }}</h2>
+{% endif %}
+<h2>당첨 번호: {{ winning }}</h2>
+
+<hr>
+
+
+<ul>
+{% for r in results %}
+    <li>
+        {{ r.ticket.round }}회 -
+        {{ r.ticket.numbers }} -
+        맞은 개수: {{ r.match }}
+    </li>
+{% endfor %}
+</ul>

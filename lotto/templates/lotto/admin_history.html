@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>전체 구매 내역</title>
+</head>
+<body>
+
+<h1>관리자 전체 구매 내역</h1>
+
+<ul>
+
+{% for t in tickets %}
+
+<li>
+    사용자: {{ t.user.username }}
+
+    | 회차: {{ t.round }}
+
+    | 번호: {{ t.numbers }}
+
+    | 자동 여부:
+    {% if t.is_auto %}
+        자동
+    {% else %}
+        수동
+    {% endif %}
+
+    | 구매 시간: {{ t.created_at }}
+</li>
+
+<br>
+
+{% endfor %}
+
+</ul>
+
+<a href="/lotto/adminpage/">
+    <button>관리자 페이지로</button>
+</a>
+
+</body>
+</html>

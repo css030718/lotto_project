@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>사용자 페이지</title>
+</head>
+<body>
+
+    <h1>사용자 페이지</h1>
+
+    <hr>
+
+    <!-- 자동 로또 구매 -->
+    <form method="POST" action="/lotto/auto/">
+        {% csrf_token %}
+        <button type="submit">자동 로또 구매</button>
+    </form>
+
+    <br>
+
+    <!-- 수동 로또 구매 -->
+    <form method="POST" action="/lotto/manual/">
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="numbers"
+            placeholder="예: 1,2,3,4,5,6"
+        >
+
+        <button type="submit">수동 로또 구매</button>
+    </form>
+
+    <hr>
+
+    <!-- 생성된 번호 출력 -->
+    {% if numbers %}
+        <h3>내 로또 번호: {{ numbers }}</h3>
+    {% endif %}
+
+    <!-- 에러 메시지 -->
+    {% if error %}
+        <p style="color:red;">
+            {{ error }}
+        </p>
+    {% endif %}
+
+    <hr>
+
+    <!-- 구매 내역 -->
+    <a href="/lotto/history/">
+        <button>내 구매 내역</button>
+    </a>
+
+    <!-- 당첨 결과 -->
+    <a href="/lotto/result/">
+        <button>당첨 결과 확인</button>
+    </a>
+
+    <hr>
+
+    <!-- 로그아웃 -->
+    <a href="/lotto/logout/">
+        <button>로그아웃</button>
+    </a>
+
+</body>
+</html>

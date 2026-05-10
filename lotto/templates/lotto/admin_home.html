@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>관리자 페이지</title>
+</head>
+<body>
+
+    <h1>관리자 페이지</h1>
+
+    <p>당첨번호추첨 및 전체 구매내역 조회</p>
+
+    <hr>
+
+   
+    <form action="/lotto/winning/" method="post">
+        {% csrf_token %}
+        <button type="submit">당첨 번호 생성</button>
+    </form>
+
+
+    <hr>
+
+    <a href="/lotto/admin/history/">
+    <button>전체 구매 내역 조회</button>
+    </a>
+    
+    <hr>
+
+    <a href="/lotto/logout/">
+        <button>로그아웃</button>
+    </a>
+
+</body>
+</html>

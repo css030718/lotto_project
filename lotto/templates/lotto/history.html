@@ -1,0 +1,15 @@
+<h1>로또 기록</h1>
+
+<ul>
+{% for t in tickets %}
+    <li>
+    사용자: {{ t.user.username }}
+
+    | 회차: {{ t.round }}
+
+    | 번호: {{ t.numbers }}
+
+    | 구매시간: {{ t.created_at }}
+</li>
+{% endfor %}
+</ul>
